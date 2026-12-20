@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Self-check · Trying to Measure Happiness</title>
+<meta name="description" content="Answer the WHO-5, the Satisfaction With Life Scale, the Cantril ladder and five PERMA-style questions, and see your score bands. Answers stay in your browser." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../paper.css" />
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>MEASURING&nbsp;HAPPINESS&nbsp;//&nbsp;FIELD&nbsp;MAP</div>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/">&larr; Front Door</a>
+  <a class="back" href="../index.html#yourself">&larr; the map</a>
+</div></header>
+<main>
+  <div class="eyebrow"><span class="box bb mono">MEASURING YOURSELF &middot; PART 06 OF 06</span><span class="mono">WHO 2024 &middot; Diener et al. 1985 &middot; Gallup</span></div>
+  <h1>Self-check</h1>
+  <div class="authors">Two published scales in their own wording, the ladder, and five questions written for this site, scored as you go.</div>
+
+  <div class="tldr"><b>How it works &mdash;</b> Move a slider to answer. Each scale is scored once all its questions are answered, so you can do just one. Your answers are kept in this browser's local storage, so they survive a reload, and the Clear button deletes them. There is no form and no save button, and the page sends your answers nowhere. Like every page on this site it loads web fonts and an anonymous page-view counter; neither of them sees your answers. This is a self-check, not a diagnosis.</div>
+
+  <div class="callout off">If you are struggling, or thinking about harming yourself, please talk to someone now: a doctor, someone you trust, or a crisis line. <a href="https://findahelpline.com/" target="_blank" rel="noopener">Find A Helpline</a> lists free, confidential lines by country.</div>
+
+  <form class="sc" id="selfcheck" autocomplete="off">
+
+    <fieldset id="who5">
+      <legend>WHO-5 &middot; over the last two weeks</legend>
+      <p class="anch">Which is closest to how you have been feeling over the last two weeks? 0 = at no time &middot; 1 = some of the time &middot; 2 = less than half of the time &middot; 3 = more than half of the time &middot; 4 = most of the time &middot; 5 = all of the time.</p>
+      <div class="q"><label for="w1">I have felt cheerful and in good spirits</label><output for="w1"></output><input type="range" id="w1" data-scale="who5" min="0" max="5" step="1" value="3"><div class="ends" aria-hidden="true"><span>at no time</span><span>all of the time</span></div></div>
+      <div class="q"><label for="w2">I have felt calm and relaxed</label><output for="w2"></output><input type="range" id="w2" data-scale="who5" min="0" max="5" step="1" value="3"><div class="ends" aria-hidden="true"><span>at no time</span><span>all of the time</span></div></div>
+      <div class="q"><label for="w3">I have felt active and vigorous</label><output for="w3"></output><input type="range" id="w3" data-scale="who5" min="0" max="5" step="1" value="3"><div class="ends" aria-hidden="true"><span>at no time</span><span>all of the time</span></div></div>
+      <div class="q"><label for="w4">I woke up feeling fresh and rested</label><output for="w4"></output><input type="range" id="w4" data-scale="who5" min="0" max="5" step="1" value="3"><div class="ends" aria-hidden="true"><span>at no time</span><span>all of the time</span></div></div>
+      <div class="q"><label for="w5">My daily life has been filled with things that interest me</label><output for="w5"></output><input type="range" id="w5" data-scale="who5" min="0" max="5" step="1" value="3"><div class="ends" aria-hidden="true"><span>at no time</span><span>all of the time</span></div></div>
+    </fieldset>
+
+    <fieldset id="swls">
+      <legend>Satisfaction With Life Scale</legend>
+      <p class="anch">How much do you agree with each statement? 1 = strongly disagree &middot; 2 = disagree &middot; 3 = slightly disagree &middot; 4 = neither agree nor disagree &middot; 5 = slightly agree &middot; 6 = agree &middot; 7 = strongly agree.</p>
+      <div class="q"><label for="s1">In most ways my life is close to my ideal.</label><output for="s1"></output><input type="range" id="s1" data-scale="swls" min="1" max="7" step="1" value="4"><div class="ends" aria-hidden="true"><span>strongly disagree</span><span>strongly agree</span></div></div>
+      <div class="q"><label for="s2">The conditions of my life are excellent.</label><output for="s2"></output><input type="range" id="s2" data-scale="swls" min="1" max="7" step="1" value="4"><div class="ends" aria-hidden="true"><span>strongly disagree</span><span>strongly agree</span></div></div>
+      <div class="q"><label for="s3">I am satisfied with my life.</label><output for="s3"></output><input type="range" id="s3" data-scale="swls" min="1" max="7" step="1" value="4"><div class="ends" aria-hidden="true"><span>strongly disagree</span><span>strongly agree</span></div></div>
+      <div class="q"><label for="s4">So far I have gotten the important things I want in life.</label><output for="s4"></output><input type="range" id="s4" data-scale="swls" min="1" max="7" step="1" value="4"><div class="ends" aria-hidden="true"><span>strongly disagree</span><span>strongly agree</span></div></div>
+      <div class="q"><label for="s5">If I could live my life over, I would change almost nothing.</label><output for="s5"></output><input type="range" id="s5" data-scale="swls" min="1" max="7" step="1" value="4"><div class="ends" aria-hidden="true"><span>strongly disagree</span><span>strongly agree</span></div></div>
+    </fieldset>
+
+    <fieldset id="ladder">
+      <legend>Cantril ladder</legend>
+      <p class="anch">Picture a ladder with steps from 0 at the bottom to 10 at the top. The top is the best possible life for you; the bottom is the worst possible life for you.</p>
+      <div class="q"><label for="c1">Which step do you stand on right now?</label><output for="c1"></output><input type="range" id="c1" data-scale="ladder" min="0" max="10" step="1" value="5"><div class="ends" aria-hidden="true"><span>0 worst possible</span><span>10 best possible</span></div></div>
+      <div class="q"><label for="c2">Which step do you think you will stand on about five years from now?</label><output for="c2"></output><input type="range" id="c2" data-scale="ladder" min="0" max="10" step="1" value="5"><div class="ends" aria-hidden="true"><span>0 worst possible</span><span>10 best possible</span></div></div>
+    </fieldset>
+
+    <fieldset id="perma">
+      <legend>PERMA-style &middot; over the past month</legend>
+      <p class="anch">How true is each statement for you lately? 0 = not at all true, 10 = completely true. These five were written for this site, one per PERMA pillar. They are not the PERMA-Profiler.</p>
+      <div class="q"><label for="pP"><b>P</b> &middot; Most days lately have had plenty of good moments in them.</label><output for="pP"></output><input type="range" id="pP" data-scale="perma" min="0" max="10" step="1" value="5"><div class="ends" aria-hidden="true"><span>not at all true</span><span>completely true</span></div></div>
+      <div class="q"><label for="pE"><b>E</b> &middot; I regularly do things that take my full attention.</label><output for="pE"></output><input type="range" id="pE" data-scale="perma" min="0" max="10" step="1" value="5"><div class="ends" aria-hidden="true"><span>not at all true</span><span>completely true</span></div></div>
+      <div class="q"><label for="pR"><b>R</b> &middot; When things get hard, there are people I can turn to.</label><output for="pR"></output><input type="range" id="pR" data-scale="perma" min="0" max="10" step="1" value="5"><div class="ends" aria-hidden="true"><span>not at all true</span><span>completely true</span></div></div>
+      <div class="q"><label for="pM"><b>M</b> &middot; My days go to things I care about.</label><output for="pM"></output><input type="range" id="pM" data-scale="perma" min="0" max="10" step="1" value="5"><div class="ends" aria-hidden="true"><span>not at all true</span><span>completely true</span></div></div>
+      <div class="q"><label for="pA"><b>A</b> &middot; Lately I finish what I set out to do.</label><output for="pA"></output><input type="range" id="pA" data-scale="perma" min="0" max="10" step="1" value="5"><div class="ends" aria-hidden="true"><span>not at all true</span><span>completely true</span></div></div>
+    </fieldset>
+
+    <h2 id="scores">Your scores</h2>
+    <div class="res" id="results" aria-live="polite"></div>
+
+    <h2 id="by-kind">By kind of happiness</h2>
+    <div class="viz">
+      <svg id="radar" viewBox="-72 6 456 300" role="img" aria-label="Radar chart of your scores by kind of happiness, 0 to 100"></svg>
+      <div class="bars" id="bars"></div>
+    </div>
+    <p class="anch">All on 0 to 100. In the moment = P &times; 10. Emotional health = WHO-5. Verdict = the average of the SWLS (rescaled from 5&ndash;35) and the ladder's "now" &times; 10. Meaning = M &times; 10. Engagement and achievement = the mean of E and A &times; 10. Relationships = R &times; 10. The mapping is this site's rough sketch. Everything here is recall: even "in the moment" is your memory of the past month. Only <a href="p02.html#ping-study">experience sampling</a> measures moments as they happen.</p>
+
+    <div class="row-btn"><button type="button" id="clear">Clear my answers</button><span class="stored" id="stored" role="status"></span></div>
+  </form>
+
+  <h2 id="bands">Where the bands come from</h2>
+  <ul>
+    <li><b>WHO-5.</b> Add the five answers (0&ndash;25) and multiply by four (0&ndash;100). WHO's scoring note says a score below 50 has been suggested as a cut-off for poor mental well-being and as a reason for further assessment, for example for depression. A low score is a reason to see a doctor or counsellor. It does not diagnose anything.</li>
+    <li><b>Satisfaction With Life Scale.</b> Add the five answers (5&ndash;35). Diener's bands: 31&ndash;35 extremely satisfied, 26&ndash;30 satisfied, 21&ndash;25 slightly satisfied, 20 neutral, 15&ndash;19 slightly dissatisfied, 10&ndash;14 dissatisfied, 5&ndash;9 extremely dissatisfied.</li>
+    <li><b>Cantril ladder.</b> Gallup counts you as thriving at 7 or more now and 8 or more five years out, suffering at 4 or less on both, and struggling otherwise.</li>
+    <li><b>PERMA-style.</b> Peggy Kern gives illustrative bands for the PERMA-Profiler's pillar scores: 9 and above very high, 8&ndash;8.9 high, 6.5&ndash;7.9 normal, 5&ndash;6.4 sub-optimal, below 5 languishing. They were written for the Profiler's three-question averages. Shown here on single questions written for this site, they are a rough guide only.</li>
+  </ul>
+  <p>More on what each scale measures: the WHO-5 in <a href="p04.html#who5">Part 04</a>, the SWLS and the ladder in <a href="p03.html">Part 03</a>, PERMA in <a href="p05.html#compare">Part 05</a>. Repeat the check every few weeks and watch the direction; one reading tells you little, except a WHO-5 below 50, which is reason enough to talk to a professional.</p>
+
+  <h2 id="licences">Licences and credit</h2>
+  <ul>
+    <li><b>WHO-5.</b> The five WHO-5 statements and their answer labels on this page come from World Health Organization, <a href="https://www.who.int/publications/m/item/WHO-UCN-MSD-MHE-2024.01" target="_blank" rel="noopener">The World Health Organization-Five Well-Being Index (WHO-5)</a>, Geneva: World Health Organization; 2024, licence <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/igo/" target="_blank" rel="noopener">CC BY-NC-SA 3.0 IGO</a>. This page adapts it into sliders. Under that licence, this site is non-commercial, and the WHO-5 part of this page, including the adaptation, is shared under the same CC BY-NC-SA 3.0 IGO licence. WHO does not endorse this site or anything on it.</li>
+    <li><b>Satisfaction With Life Scale.</b> Diener, E., Emmons, R. A., Larsen, R. J., &amp; Griffin, S. (1985). The Satisfaction With Life Scale. <i>Journal of Personality Assessment</i>, 49(1), 71&ndash;75. <a href="https://doi.org/10.1207/s15327752jpa4901_13" target="_blank" rel="noopener">doi:10.1207/s15327752jpa4901_13</a>. The scale is copyrighted and free to use for non-commercial purposes with this credit, per the <a href="https://eddiener.com/satisfaction-with-life-scale-swls/" target="_blank" rel="noopener">author's page</a>.</li>
+    <li><b>Cantril ladder.</b> The question follows Gallup's description of the Cantril Self-Anchoring Striving Scale, reworded for a slider.</li>
+    <li><b>PERMA-style questions.</b> Written for this site. PERMA is Martin Seligman's model; the PERMA-Profiler (Butler and Kern, 2016) is a separate, copyrighted questionnaire and is not reproduced here.</li>
+  </ul>
+
+  <h2 id="sources">Sources, verified</h2>
+  <ul class="readings">
+    <li><a href="https://cdn.who.int/media/docs/default-source/mental-health/who-5_english-original4da539d6ed4b49389e3afe47cda2326a.pdf?sfvrsn=ed43f352_11&amp;download=true" target="_blank" rel="noopener">The WHO-5, English PDF</a> &middot; World Health Organization (2024) &middot; the five statements, the 0&ndash;5 answer labels, the &times;4 scoring, the below-50 cut-off and the licence terms.</li>
+    <li><a href="https://doi.org/10.1159/000376585" target="_blank" rel="noopener">The WHO-5 Well-Being Index: A systematic review of the literature</a> &middot; Topp, &Oslash;stergaard, S&oslash;ndergaard and Bech (Psychotherapy and Psychosomatics, 2015) &middot; the source WHO cites for the cut-off.</li>
+    <li><a href="https://eddiener.com/wp-content/uploads/2024/09/SWLS-Scale.pdf" target="_blank" rel="noopener">Satisfaction With Life Scale, PDF</a> &middot; Ed Diener &middot; the five statements, the 1&ndash;7 labels and the score bands.</li>
+    <li><a href="https://news.gallup.com/poll/122453/understanding-gallup-uses-cantril-scale.aspx" target="_blank" rel="noopener">Understanding how Gallup uses the Cantril Scale</a> &middot; Gallup &middot; the ladder questions and bands.</li>
+    <li><a href="https://www.peggykern.org/questionnaires.html" target="_blank" rel="noopener">Questionnaires</a> &middot; Peggy Kern &middot; the illustrative PERMA-Profiler bands and terms of use.</li>
+    <li><a href="https://doi.org/10.5502/ijw.v6i3.526" target="_blank" rel="noopener">The PERMA-Profiler: A brief multidimensional measure of flourishing</a> &middot; Butler and Kern (International Journal of Wellbeing, 2016) &middot; the Profiler's structure, checked so the questions above do not copy it.</li>
+  </ul>
+
+  <div class="callout">Back to <a class="lnk" href="../index.html#yourself">the map</a> &middot; or choose what to track in <a class="lnk" href="p05.html#cadence">Part 05</a>.</div>
+</main>
+<footer>Part 06 of 06 of Trying to Measure Happiness, a non-commercial site. Not medical advice. WHO-5 content on this page: CC BY-NC-SA 3.0 IGO (<a href="#licences">details</a>). Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.</footer>
+<script src="../selfcheck.js" defer></script>
+<script src="../nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>

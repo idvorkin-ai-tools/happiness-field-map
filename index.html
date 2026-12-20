@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Trying to Measure Happiness</title>
+<meta name="description" content="Four kinds of happiness, the instruments researchers use for each, why one number fails, and a self-check you can run in your browser." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="paper.css" />
+<style>
+  main{max-width:960px}
+  .hero{padding:24px 0 8px}
+  .hero h1{font-size:clamp(32px,5.5vw,52px);line-height:1.05;margin:10px 0 14px;letter-spacing:-.01em}
+  .hero .sub{font-size:18px;color:var(--ink-dim);max-width:760px;line-height:1.55}
+  .answer{margin:28px 0 6px;padding:20px 24px;border-left:3px solid var(--off);background:var(--panel);
+    border-radius:0 12px 12px 0;color:var(--ink-mid);font-size:16.5px;line-height:1.6;max-width:780px}
+  .answer b{color:var(--ink)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:26px 0 8px}
+  .fact{border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px}
+  .fact .k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+  .fact .v{font-size:17px;font-weight:600;margin-top:4px}
+  .rungs{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:22px 0 4px}
+  .rungs a{display:block;border:1px solid var(--line-soft);border-radius:8px;padding:10px 12px;text-decoration:none;color:var(--ink)}
+  .rungs a:hover{border-color:var(--def)}
+  .rungs .n{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.12em;color:var(--off-bright)}
+  .rungs a.c .n{color:var(--def)}
+  .rungs b{display:block;font-size:14px;margin-top:3px;line-height:1.3}
+  section{padding:56px 0;border-bottom:1px solid var(--line-soft);scroll-margin-top:64px}
+  section:last-of-type{border-bottom:none}
+  .arc-head{display:flex;align-items:baseline;gap:14px;margin:0 0 6px;flex-wrap:wrap}
+  .arc-head .idx{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.14em;color:var(--ink-dim)}
+  .arc-head h2{margin:0;font-size:26px}
+  .arc-sub{color:var(--ink-dim);margin:0 0 22px;max-width:720px}
+  .row{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-top:1px solid var(--line-soft);align-items:start}
+  .row:first-of-type{border-top:none}
+  .row .num{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--ink-dim);padding-top:3px}
+  .row .name{font-weight:600;font-size:17px;line-height:1.3}
+  .row .name a{color:var(--ink)}
+  .row .meta{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--ink-dim);margin:4px 0 6px;display:flex;flex-wrap:wrap;gap:10px}
+  .row .desc{color:var(--ink-dim);font-size:14.5px;line-height:1.55}
+  .amber .row .name a:hover{color:var(--off)} .cyan .row .name a:hover{color:var(--def)}
+  .check{width:16px;height:16px;border:1px solid var(--ink-dim);border-radius:4px;display:inline-block;vertical-align:-3px;margin-right:6px;cursor:pointer;background:transparent}
+  .check.on{background:var(--off);border-color:var(--off)}
+  .cyan .check.on{background:var(--def);border-color:var(--def)}
+  .links{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+  .links a{display:block;border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;color:var(--ink);text-decoration:none}
+  .links a:hover{border-color:var(--def)}
+  .links a b{display:block;font-size:15px;margin-bottom:3px}
+  .links a span{font-size:13px;color:var(--ink-dim)}
+  .progress{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--ink-dim);margin-top:8px}
+  .fails{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:10px;margin:18px 0 6px}
+  .fails div{border:1px solid var(--line-soft);border-radius:8px;padding:12px 14px;color:var(--ink-mid);font-size:14.5px;line-height:1.55}
+  .fails b{display:block;color:var(--ink);font-size:15px;margin:0 0 4px}
+  @media (max-width:560px){.row{grid-template-columns:34px 1fr;gap:10px}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="bar-in">
+  <div class="brand"><span class="dot"></span>MEASURING&nbsp;HAPPINESS&nbsp;//&nbsp;FIELD&nbsp;MAP</div>
+  <a class="front-door" href="https://idvorkin-ai-tools.github.io/">&larr; Front Door</a>
+</div></header>
+<main>
+  <div class="hero">
+    <div class="eyebrow"><span class="box wb mono">TRYING TO MEASURE HAPPINESS &middot; THE MAP</span><span class="mono">six parts &middot; three arcs &middot; a self-check</span></div>
+    <h1>Trying to Measure Happiness</h1>
+    <p class="sub">Researchers have spent decades trying to put numbers on happiness. They ended up with several different numbers, because "happiness" covers several different things. This map lays out what those things are, the questionnaires and methods used for each, how far each one can be trusted, and how to pick a few of them to track your own life.</p>
+
+    <div class="answer">
+      <b>The short version.</b> Ask how your life is going and you can mean four things: how it feels while you live it, the verdict you give when you step back, whether it adds up to something, and whether you are mentally well. Each has its own instruments, and the four often disagree. A sensible way to measure yourself takes one cheap reading of each, at the pace that reading actually changes, and watches the trend more than any single score.
+    </div>
+
+    <div class="facts">
+      <div class="fact"><div class="k">Parts</div><div class="v">6, in three arcs</div></div>
+      <div class="fact"><div class="k">Instruments</div><div class="v">twelve, compared on <a class="lnk" href="parts/p05.html#compare">one table</a></div></div>
+      <div class="fact"><div class="k">Self-check</div><div class="v"><a class="lnk" href="parts/p06.html">runs in your browser</a></div></div>
+      <div class="fact"><div class="k">Sources</div><div class="v">papers and the scale authors' own pages</div></div>
+    </div>
+
+    <div class="rungs" aria-label="The arcs">
+      <a href="#kinds"><span class="n">START</span><b>Four kinds of happiness</b></a>
+      <a href="#selves"><span class="n">ARC 1</span><b>Two selves</b></a>
+      <a href="#instruments"><span class="n">ARC 2</span><b>The instruments</b></a>
+      <a href="#yourself"><span class="n">ARC 3</span><b>Measuring yourself</b></a>
+    </div>
+    <p class="progress" id="progress">Tick a part when you have read it; this browser remembers.</p>
+  </div>
+
+  <section id="kinds">
+    <div class="arc-head"><span class="idx">START HERE</span><h2>Four kinds of happiness</h2></div>
+    <p class="arc-sub">A rough map for orientation. Across the top runs the stretch of time a question asks you to look back over, from this moment to your whole life. Down the side runs the difference between how life feels and how well it is going. Each box links to the part that covers it.</p>
+    <div class="kinds-wrap">
+      <div class="kinds-axis" aria-hidden="true"><span>&larr; now, recent weeks</span><span>whole life &rarr;</span></div>
+      <div class="kinds">
+        <a class="feel" href="parts/p02.html"><span class="k">How it feels &middot; now</span><b>In the moment</b><p>How good or bad life feels while you are living it: calm, joy, stress, boredom. Memory edits this fast, so the best readings are taken close to the moment.</p><span class="ins">experience sampling &middot; day reconstruction &middot; PANAS &middot; SPANE</span></a>
+        <a class="feel" href="parts/p03.html"><span class="k">How it feels &middot; overall</span><b>Life evaluation</b><p>The verdict you give when you step back and judge your life as a whole. A judgment more than a feeling, made by the self that remembers.</p><span class="ins">Cantril ladder &middot; Satisfaction With Life Scale</span></a>
+        <a class="func" href="parts/p04.html#keyes"><span class="k">How it is going &middot; recent weeks</span><b>Emotional health</b><p>Whether you are mentally well, which is more than not being ill. Researchers place people on a range from languishing to flourishing.</p><span class="ins">WHO-5 &middot; Mental Health Continuum short form</span></a>
+        <a class="func" href="parts/p04.html#ryff"><span class="k">How it is going &middot; overall</span><b>Meaning and purpose</b><p>Whether your life is heading somewhere you endorse. A hard week spent on something that matters can score low on fun and high on this.</p><span class="ins">Ryff's six scales &middot; Meaning in Life Questionnaire</span></a>
+      </div>
+      <p class="kinds-note">The amber boxes are the "hedonic" side of the research (feeling good), the cyan ones the "eudaimonic" side (functioning well). The edges blur: the WHO-5 asks about mood and energy, and life evaluation sits between feeling and judging. The layout is this map's sketch, not a model from any one paper.</p>
+    </div>
+  </section>
+
+  <section id="why">
+    <div class="arc-head"><span class="idx">WHY</span><h2>Why one number fails</h2></div>
+    <p class="arc-sub">If the four kinds always moved together, one question would do. They come apart, in ways researchers have measured.</p>
+    <div class="fails">
+      <div><b>Memory and experience disagree</b>People who held a hand in cold water chose to repeat a longer trial over a shorter one, because the longer one ended slightly less cold. Memory gave the milder ending weight and mostly ignored the extra length. <a class="lnk" href="parts/p01.html">Part 01</a></div>
+      <div><b>How you ask decides which self answers</b>A 2010 analysis of Gallup data found life ratings climbing with income while good days levelled off. A 2023 paper by both camps traced much of that gap to how the feelings were asked. <a class="lnk" href="parts/p01.html#income">Part 01</a></div>
+      <div><b>Pleasant and meaningful are different</b>Ryff built six scales for functioning well, purpose and growth among them, and none asks whether you feel cheerful. <a class="lnk" href="parts/p04.html">Part 04</a></div>
+      <div><b>Not ill is not the same as well</b>Keyes treats mental health as its own range next to mental illness: someone with no diagnosis can still be languishing. <a class="lnk" href="parts/p04.html">Part 04</a></div>
+    </div>
+  </section>
+
+  <section id="selves" class="amber">
+    <div class="arc-head"><span class="idx">ARC 1</span><h2>Two selves</h2></div>
+    <p class="arc-sub">The idea that explains why the measures disagree. After this arc you can say why a review written after the fact is a different instrument from a rating taken in the moment.</p>
+    <div class="row"><div class="num"><span class="check" data-p="p01"></span>01</div><div><div class="name"><a href="parts/p01.html">Two selves: experience versus memory</a></div><div class="meta"><span>Kahneman &middot; cold water &middot; colonoscopy &middot; the income dispute</span></div><div class="desc">The experiencing self and the remembering self, the studies that showed memory nearly ignores duration and over-weights peaks and endings, and the argument over whether money stops improving daily mood, settled by the two sides working together in 2023.</div></div></div>
+  </section>
+
+  <section id="instruments" class="amber">
+    <div class="arc-head"><span class="idx">ARC 2</span><h2>The instruments</h2></div>
+    <p class="arc-sub">How researchers measure each kind: what is asked, how it is scored, what the scores mean and where each instrument goes blind. After this arc you can read a score and say what it measured.</p>
+    <div class="row"><div class="num"><span class="check" data-p="p02"></span>02</div><div><div class="name"><a href="parts/p02.html">In the moment: experience sampling and day reconstruction</a></div><div class="meta"><span>in the moment &middot; ESM &middot; DRM &middot; PANAS &middot; SPANE</span></div><div class="desc">Random pings that ask what you are doing and how you feel, the cheaper method of rebuilding yesterday episode by episode, the checklists that score good and bad feelings separately, and how to run a one-week ping study on yourself.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p03"></span>03</div><div><div class="name"><a href="parts/p03.html">Verdicts: the ladder and life satisfaction</a></div><div class="meta"><span>life evaluation &middot; Cantril ladder &middot; SWLS</span></div><div class="desc">The 0 to 10 ladder that Gallup and the World Happiness Report use, the five-item Satisfaction With Life Scale and its score bands, and why these verdicts move slowly enough that a single week's change is mostly noise.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p04"></span>04</div><div><div class="name"><a href="parts/p04.html">Meaning and flourishing</a></div><div class="meta"><span>meaning &middot; emotional health &middot; Ryff &middot; MLQ &middot; MHC-SF &middot; WHO-5</span></div><div class="desc">Ryff's six dimensions of functioning well, the difference between having meaning and searching for it, Keyes's range from languishing to flourishing, and the five-question WHO-5 as a tripwire that says when to talk to someone.</div></div></div>
+  </section>
+
+  <section id="yourself" class="cyan">
+    <div class="arc-head"><span class="idx">ARC 3</span><h2>Measuring yourself</h2></div>
+    <p class="arc-sub">Turning the research into something you can keep up. After this arc you can choose a small set of measures that covers all four kinds, at a pace you will stick to.</p>
+    <div class="row"><div class="num"><span class="check" data-p="p05"></span>05</div><div><div class="name"><a href="parts/p05.html">Choosing a stack</a></div><div class="meta"><span>comparison table &middot; four rules &middot; cadence picker</span></div><div class="desc">Twelve instruments side by side, four rules for choosing among them, and a picker that suggests a set based on how often you already write or review: daily, weekly, quarterly or yearly.</div></div></div>
+    <div class="row"><div class="num"><span class="check" data-p="p06"></span>06</div><div><div class="name"><a href="parts/p06.html">Self-check</a></div><div class="meta"><span>WHO-5 &middot; SWLS &middot; Cantril ladder &middot; PERMA-style &middot; in your browser</span></div><div class="desc">Answer the WHO-5 and the Satisfaction With Life Scale in their published wording, the ladder, and five PERMA-style questions written for this site. See your score bands and a chart by kind. Your answers never leave this browser.</div></div></div>
+  </section>
+
+  <section id="refs">
+    <div class="arc-head"><span class="idx">SOURCES</span><h2>Sources</h2></div>
+    <p class="arc-sub">Each part lists and links every source it draws on, under "Sources, verified" at the bottom of the page. The spine cites nothing of its own.</p>
+    <div class="links">
+      <a href="parts/p01.html#sources"><b>01 &middot; Two selves</b><span>Kahneman's experiments and the income papers.</span></a>
+      <a href="parts/p02.html#sources"><b>02 &middot; In the moment</b><span>Experience sampling, day reconstruction, affect checklists.</span></a>
+      <a href="parts/p03.html#sources"><b>03 &middot; Verdicts</b><span>The ladder, the SWLS and their stability.</span></a>
+      <a href="parts/p04.html#sources"><b>04 &middot; Meaning and flourishing</b><span>Ryff, Steger, Keyes and the WHO-5.</span></a>
+      <a href="parts/p05.html#sources"><b>05 &middot; Choosing a stack</b><span>Item counts, scales and terms of use.</span></a>
+      <a href="parts/p06.html#sources"><b>06 &middot; Self-check</b><span>The wording, bands and licences used.</span></a>
+    </div>
+  </section>
+
+  <section id="related">
+    <div class="arc-head"><span class="idx">RELATED</span><h2>Sibling maps</h2></div>
+    <div class="links">
+      <a href="https://idvorkin-ai-tools.github.io/"><b>The Front Door</b><span>The index of explainer sites.</span></a>
+      <a href="https://idvorkin-ai-tools.github.io/flourishing-field-map/"><b>AI for Flourishing, mapped</b><span>The same well-being measures, used to ask whether AI leaves people better off.</span></a>
+      <a href="https://idvorkin-ai-tools.github.io/arthur-brooks-field-map/"><b>Arthur Brooks, mapped</b><span>A happiness researcher's books, columns and podcast, page by page.</span></a>
+    </div>
+  </section>
+</main>
+<footer>
+  An unofficial, non-commercial map of the research on measuring happiness, compiled December 2026 from the papers and scale authors' pages each part links. Every page explains in its own words and links to the source; quotes are short and cited. The self-check reproduces the WHO-5 under its CC BY-NC-SA 3.0 IGO licence (see <a href="parts/p06.html#licences">licences</a>). It is not medical advice. Part of <a href="https://idvorkin-ai-tools.github.io/">the field maps</a>.
+</footer>
+<script>
+(function(){
+  var boxes = document.querySelectorAll('.check');
+  var key = 'happiness-map-read';
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(key) || '{}'); } catch(e) { state = {}; }
+  function save(){ try { localStorage.setItem(key, JSON.stringify(state)); } catch(e){} }
+  function paint(){
+    var done = 0;
+    boxes.forEach(function(b){
+      if (state[b.dataset.p]) { b.classList.add('on'); b.setAttribute('aria-pressed','true'); done++; }
+      else { b.classList.remove('on'); b.setAttribute('aria-pressed','false'); }
+    });
+    var el = document.getElementById('progress');
+    if (el) el.textContent = done === 0
+      ? 'Tick a part when you have read it; this browser remembers.'
+      : done + ' of ' + boxes.length + ' parts read.';
+  }
+  boxes.forEach(function(b){
+    b.setAttribute('role','button');
+    b.setAttribute('tabindex','0');
+    b.setAttribute('aria-label','Mark part ' + b.dataset.p.slice(1) + ' as read');
+    b.addEventListener('click', function(e){ e.preventDefault(); state[b.dataset.p] = !state[b.dataset.p]; save(); paint(); });
+    b.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); b.click(); } });
+  });
+  paint();
+})();
+</script>
+<script src="nav.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/annotate.js" defer></script>
+<script src="https://idvorkin-ai-tools.github.io/assets/analytics.js" defer></script>
+</body>
+</html>
